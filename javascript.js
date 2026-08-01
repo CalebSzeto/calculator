@@ -2,34 +2,49 @@ function add(number1, number2){
     const total = num1 + num2;
     display.textContent = `${total}`;
     operator = void 0;
+    num2 = void 0;
     num1 = total;
+    countNum2 = 0;
+    countNum1 = 0;
 }
 
 function subtract(number1, number2){
     const total = num1 - num2
     display.textContent = `${total}`;
     operator = void 0;
+    num2 = void 0;
     num1 = total;
+    countNum2 = 0;
+    countNum1 = 0;
 }
 
 function multiply(number1, number2){
     const total = num1 * num2
     display.textContent = `${total}`;
     operator = void 0;
+    num2 = void 0;
     num1 = total;
+    countNum2 = 0;
+    countNum1 = 0;
 }
 
 function division(number1, number2){
     const total = num1 / num2
     display.textContent = `${total}`;
     operator = void 0;
+    num2 = void 0;
     num1 = total;
+    countNum2 = 0;
+    countNum1 = 0;
 }
 function module(number1,number2){
     const total = num1 % num2
     display.textContent = `${total}`;
     operator = void 0;
+    num2 = void 0;
     num1 = total;
+    countNum2 = 0;
+    countNum1 = 0;
 }
 
 function operate(num1, operator, num2){
@@ -48,13 +63,45 @@ function operate(num1, operator, num2){
 
 
 function updateNumber(){
-    if(typeof num1 !== "undefined" && typeof operator !== "undefined"){
+    //Check the num2 has a number already, and if so only runs if num2 don't have two digits
+     if(typeof num1 !== "undefined" && typeof operator !== "undefined" && (typeof num2 === "undefined" || typeof num2 !== "undefined") && countNum2 < 1){
         num2 = +this.textContent;
         display.textContent += `${num2}`;
+        countNum2++;
         return;
     }
-    num1 = +this.textContent;
-    display.textContent = `${num1}`;
+    //Check the num2 has a number already, and if so only runs if num2 don't have two digits, but atleast 1.
+     if(typeof num1 !== "undefined" && typeof operator !== "undefined" && (typeof num2 === "undefined" || typeof num2 !== "undefined") && countNum2 < 2){
+        const removingLastDigit = display.textContent;
+        display.textContent = removingLastDigit.slice(0,-1); 
+        num2 = +(num2 + this.textContent);
+        display.textContent += `${num2}`;
+        countNum2++;
+        return;
+    }
+
+    //Runs if num1 and operate have a value, and doesn't have two digits yet, but atleast 1
+    if(typeof num1 !== "undefined" && typeof operator !== "undefined" && countNum1 < 2 && countNum2 < 1){
+        num2 = +this.textContent;
+        display.textContent += `${num2}`;
+        countNum1++;
+        return;
+    }
+    //Runs if num1 is undefined, or wanting to start a new num1, meaning when the digit is not two digit
+    if((typeof num1 === "undefined" || typeof num1 !== "undefined") && typeof operator === "undefined" && countNum1 < 1 && countNum2 < 1){
+        num1 = +this.textContent;
+        display.textContent = `${num1}`;
+        countNum1++;
+        return;
+    }
+    //Runs if num1 has a number, wants more than 1 digit but no operator value
+    if(typeof num1 === "number" && typeof operator === "undefined" && countNum1 < 2 && countNum2 < 1){
+        num1 =  +(num1 + this.textContent);
+        display.textContent = `${num1}`;
+        countNum1++;
+        return;
+    }
+    
 }
 
 function updateOperator(){
@@ -64,6 +111,8 @@ function updateOperator(){
 let num1;
 let num2;
 let operator;
+let countNum1 = 0;
+let countNum2 = 0;
 
 const numberBtns = document.querySelectorAll(".number");
 const operatorBtn = document.querySelectorAll(".operator")
