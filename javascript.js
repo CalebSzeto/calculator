@@ -1,50 +1,51 @@
 function add(number1, number2){
     const total = num1 + num2;
-    display.textContent = `${total}`;
-    operator = void 0;
-    num2 = void 0;
-    num1 = total;
-    countNum2 = 0;
-    countNum1 = 0;
+    const roundedTotal = roundedToHundredth(total);
+    display.textContent = `${roundedTotal}`;
+    num1 = roundedTotal;
+    resetValues();
 }
 
 function subtract(number1, number2){
     const total = num1 - num2
-    display.textContent = `${total}`;
-    operator = void 0;
-    num2 = void 0;
-    num1 = total;
-    countNum2 = 0;
-    countNum1 = 0;
+    const roundedTotal = roundedToHundredth(total);
+    display.textContent = `${roundedTotal}`;
+    num1 = roundedTotal;
+    resetValues();
 }
 
 function multiply(number1, number2){
     const total = num1 * num2
-    display.textContent = `${total}`;
-    operator = void 0;
-    num2 = void 0;
-    num1 = total;
-    countNum2 = 0;
-    countNum1 = 0;
+    const roundedTotal = roundedToHundredth(total);
+    display.textContent = `${roundedTotal}`;
+    num1 = roundedTotal;
+    resetValues();
 }
 
 function division(number1, number2){
     const total = num1 / num2
-    display.textContent = `${total}`;
-    operator = void 0;
-    num2 = void 0;
-    num1 = total;
-    countNum2 = 0;
-    countNum1 = 0;
+    const roundedTotal = roundedToHundredth(total);
+    display.textContent = `${roundedTotal}`;
+    num1 = roundedTotal;
+    resetValues();
 }
 function module(number1,number2){
     const total = num1 % num2
-    display.textContent = `${total}`;
+    const roundedTotal = roundedToHundredth(total);
+    display.textContent = `${roundedTotal}`;
+    num1 = roundedTotal;
+    resetValues();
+}
+
+function resetValues(){
     operator = void 0;
     num2 = void 0;
-    num1 = total;
     countNum2 = 0;
     countNum1 = 0;
+}
+
+function roundedToHundredth(value){
+    return Math.round(value * 100)/100;
 }
 
 function operate(num1, operator, num2){
@@ -70,7 +71,7 @@ function updateNumber(){
         countNum2++;
         return;
     }
-    //Check the num2 has a number already, and if so only runs if num2 don't have two digits, but atleast 1.
+    //Check the num2 has a number already, and if so only runs if num2 don't have two digits, but at least 1.
      if(typeof num1 !== "undefined" && typeof operator !== "undefined" && (typeof num2 === "undefined" || typeof num2 !== "undefined") && countNum2 < 2){
         const removingLastDigit = display.textContent;
         display.textContent = removingLastDigit.slice(0,-1); 
@@ -80,7 +81,7 @@ function updateNumber(){
         return;
     }
 
-    //Runs if num1 and operate have a value, and doesn't have two digits yet, but atleast 1
+    //Runs if num1 and operate have a value, and doesn't have two digits yet, but at least 1
     if(typeof num1 !== "undefined" && typeof operator !== "undefined" && countNum1 < 2 && countNum2 < 1){
         num2 = +this.textContent;
         display.textContent += `${num2}`;
