@@ -37,33 +37,33 @@ function module(number1,number2){
     resetValues();
 }
 
-function resetValues(){
-    operator = void 0;
-    num2 = void 0;
-    countNum2 = 0;
-    countNum1 = 0;
-}
-
 function roundedToHundredth(value){
     return Math.round(value * 100)/100;
 }
 
-function operate(num1, operator, num2){
+function operate(number1, operator, number2){
     //Prevent operation when num1 and operator is defined but num2 hasn't been defined yet
-    if(typeof num1 !== "undefined" && typeof operator !== "undefined" && typeof num2 === "undefined"){return;}
+    if(typeof number1 !== "undefined" && typeof operator !== "undefined" && typeof number2 === "undefined"){return;}
+
+    //Prevent division by 0 in / and % buttons
+    if(number2 === 0 && (operator === "/" || operator === "%")){
+        display.textContent = "Invalid Operation!";
+        resetValues();
+        num1 = void 0;
+        return;
+    }
     if (operator === "+"){
-        add(num1, num2);
+        add(number1, number2);
     }else if(operator === "-"){
-        subtract(num1,num2);
+        subtract(number1,number2);
     }else if(operator === "*"){
-        multiply(num1,num2);
+        multiply(number1,number2);
     }else if(operator === "/"){
-        division(num1,num2);
+        division(number1,number2);
     }else if(operator === "%"){
-        module(num1,num2);
+        module(number1,number2);
     }
 }
-
 
 function updateNumber(){
     //Check the num2 has a number already, and if so only runs if num2 don't have two digits
@@ -117,6 +117,21 @@ function updateOperator(){
     operator = this.textContent;
     display.textContent += operator;
 }
+
+function resetValues(){
+    operator = void 0;
+    num2 = void 0;
+    countNum2 = 0;
+    countNum1 = 0;
+}
+
+function clear(){
+    resetValues()
+    num1 = void 0;
+    display.textContent = "";
+}
+
+
 let num1;
 let num2;
 let operator;
@@ -127,12 +142,13 @@ const numberBtns = document.querySelectorAll(".number");
 const operatorBtn = document.querySelectorAll(".operator")
 const display = document.querySelector(".display");
 const equal = document.querySelector(".equal");
+const clearBtn = document.querySelector(".clear");
 
 numberBtns.forEach((element) => element.addEventListener("click", updateNumber));
 operatorBtn.forEach((element) => element.addEventListener("click", updateOperator))
 
 equal.addEventListener("click",() => operate(num1, operator, num2));
-
+clearBtn.addEventListener("click", clear)
 
 
 
