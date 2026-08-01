@@ -49,6 +49,8 @@ function roundedToHundredth(value){
 }
 
 function operate(num1, operator, num2){
+    //Prevent operation when num1 and operator is defined but num2 hasn't been defined yet
+    if(typeof num1 !== "undefined" && typeof operator !== "undefined" && typeof num2 === "undefined"){return;}
     if (operator === "+"){
         add(num1, num2);
     }else if(operator === "-"){
@@ -106,6 +108,12 @@ function updateNumber(){
 }
 
 function updateOperator(){
+    //Prevent double operators
+    if(typeof operator !== "undefined"){return;}
+
+    //Prevent uses of operator in the beginning before num1 and num2 is pressed
+    if(typeof num1 === "undefined" && typeof num2 === "undefined"){return;}
+
     operator = this.textContent;
     display.textContent += operator;
 }
