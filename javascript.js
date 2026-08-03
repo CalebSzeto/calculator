@@ -4,6 +4,7 @@ function add(number1, number2){
     display.textContent = `${roundedTotal}`;
     num1 = roundedTotal;
     resetValues();
+    num1NewCal = true;
 }
 
 function subtract(number1, number2){
@@ -12,6 +13,7 @@ function subtract(number1, number2){
     display.textContent = `${roundedTotal}`;
     num1 = roundedTotal;
     resetValues();
+    num1NewCal = true;
 }
 
 function multiply(number1, number2){
@@ -20,6 +22,7 @@ function multiply(number1, number2){
     display.textContent = `${roundedTotal}`;
     num1 = roundedTotal;
     resetValues();
+    num1NewCal = true;
 }
 
 function division(number1, number2){
@@ -28,6 +31,7 @@ function division(number1, number2){
     display.textContent = `${roundedTotal}`;
     num1 = roundedTotal;
     resetValues();
+    num1NewCal = true;
 }
 function module(number1,number2){
     const total = num1 % num2
@@ -35,6 +39,7 @@ function module(number1,number2){
     display.textContent = `${roundedTotal}`;
     num1 = roundedTotal;
     resetValues();
+    num1NewCal = true;
 }
 
 function roundedToHundredth(value){
@@ -43,15 +48,18 @@ function roundedToHundredth(value){
 
 function operate(number1, operator, number2){
     //Prevent operation when num1 and operator is defined but num2 hasn't been defined yet
-    if(typeof number1 !== "undefined" && typeof operator !== "undefined" && typeof number2 === "undefined"){return;}
+    if(typeof number1 !== "object" && typeof operator !== "undefined" && typeof number2 === "object"){return;}
+
 
     //Prevent division by 0 in / and % buttons
-    if(number2 === 0 && (operator === "/" || operator === "%")){
+    if(number2 === 0 && (operator === "/" || operator === "%")){    
         display.textContent = "Invalid Operation!";
         resetValues();
-        num1 = void 0;
+        num1 = null;
         return;
     }
+
+
     if (operator === "+"){
         add(number1, number2);
     }else if(operator === "-"){
@@ -66,42 +74,26 @@ function operate(number1, operator, number2){
 }
 
 function updateNumber(){
-    //Check the num2 has a number already, and if so only runs if num2 don't have two digits
-     if(typeof num1 !== "undefined" && typeof operator !== "undefined" && (typeof num2 === "undefined" || typeof num2 !== "undefined") && countNum2 < 1){
-        num2 = +this.textContent;
-        display.textContent += `${num2}`;
-        countNum2++;
-        return;
-    }
-    //Check the num2 has a number already, and if so only runs if num2 don't have two digits, but at least 1.
-     if(typeof num1 !== "undefined" && typeof operator !== "undefined" && (typeof num2 === "undefined" || typeof num2 !== "undefined") && countNum2 < 2){
-        const removingLastDigit = display.textContent;
-        display.textContent = removingLastDigit.slice(0,-1); 
-        num2 = +(num2 + this.textContent);
-        display.textContent += `${num2}`;
-        countNum2++;
+
+
+    //Ensures the new value is assigned to new num1 in the new calculation if zero was clicked
+    if(typeof operator === "undefined" && num1NewCal){
+        num1 = this.textContent;
+        display.textContent = `${num1}`;
+        num1NewCal = false;
         return;
     }
 
-    //Runs if num1 and operate have a value, and doesn't have two digits yet, but at least 1
-    if(typeof num1 !== "undefined" && typeof operator !== "undefined" && countNum1 < 2 && countNum2 < 1){
-        num2 = +this.textContent;
-        display.textContent += `${num2}`;
-        countNum1++;
+    //Ensures num1 values are added to num1 and display container, +null = 0 as adding undefined will break display
+    if(typeof operator === "undefined"){
+        num1 = +(+num1 + this.textContent);
+        display.textContent = `${num1}`;
         return;
     }
-    //Runs if num1 is undefined, or wanting to start a new num1, meaning when the digit is not two digit
-    if((typeof num1 === "undefined" || typeof num1 !== "undefined") && typeof operator === "undefined" && countNum1 < 1 && countNum2 < 1){
-        num1 = +this.textContent;
-        display.textContent = `${num1}`;
-        countNum1++;
-        return;
-    }
-    //Runs if num1 has a number, wants more than 1 digit but no operator value
-    if(typeof num1 === "number" && typeof operator === "undefined" && countNum1 < 2 && countNum2 < 1){
-        num1 =  +(num1 + this.textContent);
-        display.textContent = `${num1}`;
-        countNum1++;
+    //Ensures num2 values are added to num2 and display container
+    if(typeof operator !== "undefined"){
+        num2 = +(+num2 + this.textContent);
+        display.textContent += `${this.textContent}`;
         return;
     }
     
@@ -112,41 +104,46 @@ function updateOperator(){
     if(typeof operator !== "undefined"){return;}
 
     //Prevent uses of operator in the beginning before num1 and num2 is pressed
-    if(typeof num1 === "undefined" && typeof num2 === "undefined"){return;}
-
+    if(typeof num1 === "object" && typeof num2 === "object"){return;}
+    
+    //Assigned operator to display and operator var
     operator = this.textContent;
     display.textContent += operator;
 }
 
 function resetValues(){
     operator = void 0;
-    num2 = void 0;
-    countNum2 = 0;
-    countNum1 = 0;
+    num2 = null;
 }
 
 function clear(){
     resetValues()
-    num1 = void 0;
+    num1 = null;
+    num1NewCal = false;
     display.textContent = "";
 }
 
+function decimal(){
+   
+    return;
+}
 
-let num1;
-let num2;
+let num1 = null;
+let num2 = null;
+let num1NewCal = false; 
 let operator;
-let countNum1 = 0;
-let countNum2 = 0;
 
 const numberBtns = document.querySelectorAll(".number");
 const operatorBtn = document.querySelectorAll(".operator")
 const display = document.querySelector(".display");
 const equal = document.querySelector(".equal");
 const clearBtn = document.querySelector(".clear");
+const decimalBtn = document.querySelector(".decimal-dot")
 
 numberBtns.forEach((element) => element.addEventListener("click", updateNumber));
 operatorBtn.forEach((element) => element.addEventListener("click", updateOperator))
 
+decimalBtn.addEventListener("click", decimal);
 equal.addEventListener("click",() => operate(num1, operator, num2));
 clearBtn.addEventListener("click", clear)
 
