@@ -19,30 +19,40 @@ body{
     display: flex;
     flex-flow: column;
     border: black solid 1px;
-    height: 34vh;
+    height: 500px;
+    width: 280px;
     background-color: black;
-    /* border-radius: 15%; */
+    padding: 20px;
 
 }
 
 .display{
-    height: 200px;
-    width: 130px;
+    height: 120px;
+    width: 100%;
     color: white;
     display: flex;
+    border: white solid 1px;
     align-items:flex-end;
     justify-content: flex-end;
-    overflow-x: scroll;
-    white-space: nowrap;
-    
+    font-size: 25px;
 }
 
 button{
     border-radius: 50%;
-    height: 30px;
-    width: 30px;
+    height: 56px;
+    width: 56px;      
     color: white;
-    
+    font-size: 19px;
+    cursor: pointer;
+}
+
+
+.button-section {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 12px;        
+    width: 100%;
+    margin-top: auto;
 }
 
 .orange{
@@ -62,9 +72,10 @@ button{
 }
 
 button.zero{
-    text-align: left;
-    padding-left: 9%;
-    width: 64px;
+    width: 117px;
+    height: 56px;
     border-radius: 9999px;
+    text-align: left;
+    padding-left: 20px;
 }
 
